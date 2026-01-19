@@ -28,59 +28,80 @@ This document provides comprehensive guidance for AI assistants (particularly Cl
 
 ### About Harashi
 
-**Status:** 🚀 New Repository (In Initial Development)
+**Status:** ✅ Initial Implementation Complete
 
-This repository is currently in its initial setup phase. The following sections will be populated as the project develops.
+Harashi is an automated invoice processing system that extracts data from PDF invoices and automatically populates Google Sheets. The system uses Claude API for intelligent OCR and data extraction, making it highly accurate for Japanese invoices.
 
 ### Project Goals
 
-_To be defined as the project takes shape._
+1. **Automated Data Entry**: Eliminate manual data entry from PDF invoices
+2. **High Accuracy**: Use AI (Claude API) for accurate extraction of Japanese text
+3. **Easy Integration**: Simple web interface for quick adoption
+4. **Flexible Output**: Directly integrate with Google Sheets for easy data management
 
 ### Technology Stack
 
-_To be defined based on project requirements._
+**Backend:**
+- **Language:** Python 3.11+
+- **Framework:** FastAPI - Modern, fast web framework for APIs
+- **AI/OCR:** Anthropic Claude API - AI-powered invoice data extraction
+- **Google Integration:** Google Sheets API - Direct spreadsheet manipulation
+- **PDF Processing:** pdf2image, PyPDF2 - PDF to image conversion and parsing
 
-Expected technologies may include:
-- **Language:** TBD (JavaScript/TypeScript, Python, Go, Rust, etc.)
-- **Framework:** TBD
-- **Database:** TBD
-- **Build Tools:** TBD
-- **Testing:** TBD
+**Frontend:**
+- **Framework:** Next.js 14 - React-based web framework
+- **Language:** TypeScript - Type-safe JavaScript
+- **Styling:** Tailwind CSS - Utility-first CSS framework
+- **API Client:** Axios - HTTP client for API communication
 
 ---
 
 ## Repository Structure
 
-### Current Structure
-
 ```
 harashi/
-├── .git/                 # Git repository metadata
-└── CLAUDE.md            # This file - AI assistant guide
-```
-
-### Planned Structure
-
-As the project develops, the structure will likely follow this pattern:
-
-```
-harashi/
-├── .github/             # GitHub workflows, issue templates, etc.
-│   ├── workflows/       # CI/CD workflows
-│   └── ISSUE_TEMPLATE/  # Issue templates
-├── docs/                # Project documentation
-├── src/                 # Source code
-│   ├── components/      # Reusable components
-│   ├── services/        # Business logic services
-│   ├── utils/           # Utility functions
-│   └── types/           # Type definitions
-├── tests/               # Test files
-├── scripts/             # Build and utility scripts
-├── config/              # Configuration files
-├── .gitignore           # Git ignore rules
-├── README.md            # Project README
-├── CLAUDE.md            # This file
-└── package.json         # Project dependencies (if Node.js)
+├── backend/                      # Python FastAPI backend
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py              # FastAPI application entry point
+│   │   ├── api/                 # API endpoints
+│   │   │   ├── __init__.py
+│   │   │   ├── health.py        # Health check endpoints
+│   │   │   └── invoice.py       # Invoice processing endpoints
+│   │   ├── services/            # Business logic
+│   │   │   ├── __init__.py
+│   │   │   ├── pdf_parser.py    # PDF parsing with Claude API
+│   │   │   └── sheets_service.py # Google Sheets integration
+│   │   ├── models/              # Pydantic data models
+│   │   │   ├── __init__.py
+│   │   │   └── invoice.py       # Invoice data models
+│   │   └── utils/               # Utility functions
+│   │       └── __init__.py
+│   ├── requirements.txt         # Python dependencies
+│   └── .env.example             # Environment variables template
+│
+├── frontend/                     # Next.js frontend
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── page.tsx         # Main application page
+│   │   │   ├── layout.tsx       # Root layout
+│   │   │   └── globals.css      # Global styles
+│   │   ├── components/          # React components (future)
+│   │   └── lib/
+│   │       ├── api.ts           # API client functions
+│   │       └── types.ts         # TypeScript type definitions
+│   ├── package.json             # Node.js dependencies
+│   ├── tsconfig.json            # TypeScript configuration
+│   ├── next.config.js           # Next.js configuration
+│   ├── tailwind.config.js       # Tailwind CSS configuration
+│   ├── postcss.config.js        # PostCSS configuration
+│   └── .env.local.example       # Environment variables template
+│
+├── docs/                         # Documentation
+├── scripts/                      # Utility scripts
+├── .gitignore                   # Git ignore rules
+├── README.md                    # Project documentation
+└── CLAUDE.md                    # This file - AI assistant guide
 ```
 
 ---
@@ -89,9 +110,21 @@ harashi/
 
 ### Prerequisites
 
-_To be defined based on project technology choices._
+- **Python 3.11+** - Backend runtime
+- **Node.js 18+** - Frontend development
+- **npm or yarn** - Node package manager
+- **Poppler** - PDF processing library
+  - Ubuntu/Debian: `sudo apt-get install poppler-utils`
+  - macOS: `brew install poppler`
+  - Windows: Download from [poppler-windows](https://github.com/oschwartz10612/poppler-windows/releases/)
+- **Google Cloud Account** - For Google Sheets API
+- **Anthropic API Key** - For Claude API
 
 ### Setup Instructions
+
+See detailed setup instructions in [README.md](README.md).
+
+#### Quick Start
 
 1. **Clone the repository:**
    ```bash
@@ -99,24 +132,48 @@ _To be defined based on project technology choices._
    cd harashi
    ```
 
-2. **Install dependencies:**
+2. **Backend setup:**
    ```bash
-   # Commands will be added based on chosen technology
+   cd backend
+   python -m venv venv
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
+   pip install -r requirements.txt
+   cp .env.example .env
+   # Edit .env with your API keys
    ```
 
-3. **Configure environment:**
+3. **Frontend setup:**
    ```bash
-   # Environment setup steps will be added
+   cd frontend
+   npm install
+   cp .env.local.example .env.local
+   # Edit .env.local with your configuration
    ```
 
-4. **Verify installation:**
+4. **Run development servers:**
    ```bash
-   # Verification commands will be added
+   # Terminal 1 - Backend
+   cd backend
+   uvicorn app.main:app --reload
+
+   # Terminal 2 - Frontend
+   cd frontend
+   npm run dev
    ```
 
 ### Development Tools
 
-_Recommended tools and extensions will be listed here._
+**Recommended IDE:**
+- VS Code with extensions:
+  - Python
+  - Pylance
+  - ESLint
+  - Prettier
+  - Tailwind CSS IntelliSense
+
+**Code Quality:**
+- **Backend:** black, isort, flake8
+- **Frontend:** ESLint, Prettier
 
 ---
 
@@ -633,6 +690,15 @@ _Links to relevant documentation, tutorials, and resources._
 ---
 
 ## Changelog
+
+### Version 1.1.0 (2026-01-19)
+- ✅ **Project Implementation Complete**
+- Implemented full-stack invoice processing system
+- Backend: Python FastAPI with Claude API integration
+- Frontend: Next.js web application with TypeScript
+- Google Sheets API integration for data output
+- Comprehensive documentation (README.md, CLAUDE.md)
+- Project structure and setup complete
 
 ### Version 1.0.0 (2026-01-19)
 - Initial CLAUDE.md creation
